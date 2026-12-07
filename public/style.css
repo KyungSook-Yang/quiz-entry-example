@@ -1,0 +1,232 @@
+/* 퀴즈 입장 예제 — 단순하고 휴대전화에서도 쓰기 쉬운 스타일 */
+
+:root {
+  --bg: #eef2f6;
+  --card: #ffffff;
+  --ink: #1c2a38;
+  --muted: #5b6b7c;
+  --line: #d5dee7;
+  --accent: #1f5f8b;
+  --accent-hover: #184c6e;
+  --ok: #1d6b4f;
+  --bad: #a33b3b;
+  --soft: #f4f8fb;
+  --shadow: 0 8px 24px rgba(28, 42, 56, 0.08);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  line-height: 1.55;
+}
+
+body {
+  min-height: 100vh;
+  padding: 24px 16px 48px;
+}
+
+main.card,
+.card {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 28px 24px 32px;
+  box-shadow: var(--shadow);
+}
+
+main.wide {
+  max-width: 880px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 1.55rem;
+  letter-spacing: -0.02em;
+}
+
+.sub {
+  margin: 0 0 24px;
+  color: var(--muted);
+}
+
+label {
+  display: block;
+  margin: 16px 0 6px;
+  font-weight: 600;
+}
+
+input[type="text"],
+input[type="password"],
+input[type="search"] {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 16px; /* 16px 미만이면 일부 휴대전화에서 입력 시 화면이 확대됩니다 */
+  background: var(--soft);
+  color: var(--ink);
+}
+
+input:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  background: #fff;
+}
+
+.hint {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+button,
+.btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--accent);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+button:hover,
+.btn:hover {
+  background: var(--accent-hover);
+}
+
+button.secondary {
+  background: #fff;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+  margin-right: 8px;
+}
+
+.error {
+  margin: 12px 0 0;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: #fdeeee;
+  color: var(--bad);
+  display: none;
+}
+
+.error.show { display: block; }
+
+.ok {
+  color: var(--ok);
+  font-weight: 700;
+}
+
+.note, .caption {
+  margin-top: 18px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+code {
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 1px 5px;
+  font-size: 0.92em;
+}
+
+a { color: var(--accent); }
+
+.welcome {
+  background: var(--soft);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 24px;
+}
+
+.question {
+  border-top: 1px solid var(--line);
+  padding: 16px 0;
+}
+
+.question h2 {
+  margin: 0 0 10px;
+  font-size: 1.05rem;
+}
+
+.choices label {
+  font-weight: 400;
+  margin: 8px 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--soft);
+  cursor: pointer;
+}
+
+.choices input {
+  margin-right: 8px;
+}
+
+.result {
+  display: none;
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: var(--soft);
+}
+
+.result.show { display: block; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 8px;
+  font-size: 0.98rem;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.empty {
+  color: var(--muted);
+  padding: 24px 0;
+}
+
+@media (max-width: 600px) {
+  main.card, .card { padding: 22px 16px 28px; }
+  table { font-size: 0.9rem; }
+  th:nth-child(3), td:nth-child(3) { white-space: nowrap; }
+}

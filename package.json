@@ -1,0 +1,17 @@
+{
+  "name": "quiz-entry-example",
+  "version": "1.0.0",
+  "private": true,
+  "description": "학번과 이름으로 퀴즈 사이트에 입장하는 간단한 예제 (Express + PostgreSQL)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.16.3"
+  }
+}

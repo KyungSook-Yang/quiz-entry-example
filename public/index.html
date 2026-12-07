@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>퀴즈 입장</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="card">
+    <h1>퀴즈에 입장하기</h1>
+    <p class="sub">학번과 이름을 입력하면 퀴즈 페이지로 이동합니다.</p>
+
+    <form id="enter-form" action="/api/enter" method="post" novalidate>
+      <label for="student_id">학번</label>
+      <input id="student_id" name="student_id" type="text" inputmode="numeric"
+             pattern="\d{4,12}" maxlength="12" required autocomplete="off"
+             placeholder="예: 20241234">
+      <p class="hint">숫자만, 4~12자리</p>
+
+      <label for="name">이름</label>
+      <input id="name" name="name" type="text" maxlength="20" required
+             autocomplete="name" placeholder="예: 홍길동">
+      <p class="hint">최대 20자</p>
+
+      <p id="error" class="error" role="alert"></p>
+      <button type="submit">입장하기</button>
+    </form>
+  </main>
+
+  <script>
+    // 제출 전에 브라우저에서도 한 번 검사하고, 서버 오류 메시지를 같은 화면에 보여 줍니다.
+    // (자바스크립트가 꺼져 있어도 form의 action으로 POST가 됩니다.)
+    const form = document.getElementById('enter-form');
+    const errorBox = document.getElementById('error');
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.add('show');
+    }
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+      errorBox.classList.remove('show');
+
+      const student_id = document.getElementById('student_id').value.trim();
+      const name = document.getElementById('name').value.trim();
+
+      if (!/^\d{4,12}$/.test(student_id)) {
+        showError('학번은 숫자만 사용해 4~12자리로 입력해 주세요.');
+        return;
+      }
+      if (!name) {
+        showError('이름을 입력해 주세요.');
+        return;
+      }
+      if (name.length > 20) {
+        showError('이름은 최대 20자까지 입력할 수 있습니다.');
+        return;
+      }
+
+      try {
+        const res = await fetch('/api/enter', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ student_id: student_id, name: name })
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          showError(data.error || '입장에 실패했습니다.');
+          return;
+        }
+        location.href = '/quiz?sid=' + encodeURIComponent(data.student_id);
+      } catch (err) {
+        showError('서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.');
+      }
+    });
+  </script>
+</body>
+</html>

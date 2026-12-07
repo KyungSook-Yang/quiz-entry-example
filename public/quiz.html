@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>퀴즈</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main class="card">
+    <div id="welcome" class="welcome">입장 정보를 확인하는 중입니다…</div>
+
+    <form id="quiz-form">
+      <div class="question">
+        <h2>1. 주사위를 한 번 던질 때, 3이 나올 이론적 확률은 얼마인가요?</h2>
+        <div class="choices">
+          <label><input type="radio" name="q1" value="0"> 1/2</label>
+          <label><input type="radio" name="q1" value="1"> 1/6</label>
+          <label><input type="radio" name="q1" value="0"> 1/3</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <h2>2. 자료의 가운데 값(중앙값, median)을 가장 잘 설명한 것은 무엇인가요?</h2>
+        <div class="choices">
+          <label><input type="radio" name="q2" value="0"> 가장 자주 나온 값</label>
+          <label><input type="radio" name="q2" value="0"> 모든 값을 더한 뒤 개수로 나눈 값</label>
+          <label><input type="radio" name="q2" value="1"> 크기 순으로 늘어놓았을 때 한가운데에 있는 값</label>
+        </div>
+      </div>
+
+      <div class="question">
+        <h2>3. 표본의 크기(관측치 개수)를 흔히 어떤 기호로 쓰나요?</h2>
+        <div class="choices">
+          <label><input type="radio" name="q3" value="1"> n</label>
+          <label><input type="radio" name="q3" value="0"> μ (뮤)</label>
+          <label><input type="radio" name="q3" value="0"> σ (시그마)</label>
+        </div>
+      </div>
+
+      <button type="submit">제출하기</button>
+      <div id="result" class="result" role="status"></div>
+    </form>
+
+    <p class="note">이 예제 퀴즈의 점수는 서버에 저장하지 않습니다. 입장 기록만 데이터베이스에 남습니다.</p>
+    <p><a href="/">다른 학번으로 다시 입장</a></p>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const sid = params.get('sid') || '';
+    const welcome = document.getElementById('welcome');
+
+    async function loadWelcome() {
+      if (!sid) {
+        welcome.innerHTML = '입장 정보가 없습니다. 먼저 <a href="/">입장 페이지</a>에서 학번과 이름을 입력해 주세요.';
+        return;
+      }
+      try {
+        const res = await fetch('/api/entry/' + encodeURIComponent(sid));
+        if (!res.ok) {
+          welcome.innerHTML = '입장 기록을 찾을 수 없습니다. <a href="/">입장 페이지</a>로 돌아가 주세요.';
+          return;
+        }
+        const data = await res.json();
+        // 이름은 텍스트로만 넣습니다 (HTML로 해석하지 않음).
+        welcome.textContent = data.name + '(' + data.student_id + ') 학생, 퀴즈에 입장했습니다.';
+      } catch (err) {
+        welcome.textContent = '입장 정보를 불러오지 못했습니다.';
+      }
+    }
+
+    document.getElementById('quiz-form').addEventListener('submit', function (event) {
+      event.preventDefault();
+      const answers = ['q1', 'q2', 'q3'];
+      let score = 0;
+      let answered = 0;
+      answers.forEach(function (name) {
+        const chosen = document.querySelector('input[name="' + name + '"]:checked');
+        if (chosen) {
+          answered += 1;
+          if (chosen.value === '1') score += 1;
+        }
+      });
+      const box = document.getElementById('result');
+      if (answered < answers.length) {
+        box.textContent = '모든 문제에 답을 고른 뒤 제출해 주세요.';
+      } else {
+        box.innerHTML = '<span class="ok">' + answers.length + '문제 중 ' + score + '개를 맞혔습니다.</span> (점수는 저장되지 않습니다)';
+      }
+      box.classList.add('show');
+    });
+
+    loadWelcome();
+  </script>
+</body>
+</html>
